@@ -54,21 +54,23 @@ haut <- emprise[["ymax"]] - emprise[["ymin"]]
 # 3. Carte
 
 dir.create(here("figures"), showWarnings = FALSE)
-mf_theme("base", title_pos = "center", title_tab = TRUE)
-mf_png(regMongolie, filename = here("figures", "carte_yack_mongolie.png"), width = 1400, res = 120, expandBB = c(0, 0, 0.06, 0))
+# Titre et flèche du nord en gris foncé : la couleur de mise en évidence du thème "base" est un bordeaux
+mf_theme("base", highlight = "grey25", title_pos = "center", title_tab = TRUE)
+# Périphérique ragg plutôt que mf_png : sous Windows, le PNG Cairo frange le texte de couleurs et rogne des traits horizontaux
+taille <- mf_get_ratio(regMongolie, width = 1400 / 120, expandBB = c(0, 0, 0.06, 0))
+ragg::agg_png(here("figures", "carte_yack_mongolie.png"), width = taille[1], height = taille[2], units = "in", res = 120)
 
-# Premier calque : pays voisins en gris, cadrés sur la Mongolie, puis voile blanc pour la faire ressortir
+# Premier calque : pays voisins en gris, cadrés sur la Mongolie, puis voile blanc pour la faire ressortir (sans ombre portée)
 mf_map(mondeFond, col = "lightgrey", border = "black", extent = regMongolie, expandBB = c(0, 0, 0.06, 0), add = FALSE)
 mf_map(st_as_sfc(st_bbox(mondeFond)), col = "#FFFFFF99", border = "black", add = TRUE)
-mf_shadow(regMongolie, col = "black", cex = 1, add = TRUE)
 
 # Aplats : taux d'évolution 2013-2023, une classe de baisse et trois de hausse (couleurs BrBG), gris sous le seuil
 mf_map(regMongolie, var = "TxEvol", type = "choro", breaks = c(-25, 0, 50, 100, 170), pal = c("#5ab4ac", "#f6e8c3", "#d8b365", "#8c510a"), col_na = "#9e9e9e", leg_no_data = "Moins de 1 000 yacks en 2013", border = "white", leg_pos = c(emprise[["xmin"]] + 0.5 * larg, emprise[["ymax"]] + 0.03 * haut), leg_size = 1, leg_val_rnd = 0, leg_title = "Taux (%) d'évolution du nombre de yacks entre 2013 et 2023", leg_horiz = TRUE, add = TRUE)
 
 # Cercles proportionnels : nombre de yacks en 2023
-mf_map(filter(tabYack, !is.na(TotalYack.2023)), var = "TotalYack.2023", type = "prop", inches = 0.5, col = "#8ea2c699", border = "black", leg_pos = c(emprise[["xmax"]] - 0.15 * larg, emprise[["ymin"]] + 0.34 * haut), leg_title = "Nombre de yacks en 2023", leg_title_cex = 0.65, add = TRUE)
+mf_map(filter(tabYack, !is.na(TotalYack.2023)), var = "TotalYack.2023", type = "prop", inches = 0.5, col = "#8ea2c699", border = "black", leg_pos = c(emprise[["xmax"]] - 0.15 * larg, emprise[["ymin"]] + 0.34 * haut), leg_title = "Nombre de yacks en 2023", leg_title_cex = 0.65, leg_val_big = " ", add = TRUE)
 
-mf_label(tabYack, var = "Region", cex = 0.7, font = 1, col = "white", halo = TRUE, bg = "black", overlap = FALSE, lines = TRUE)
+mf_label(tabYack, var = "Region", cex = 0.7, font = 1, col = "grey10", halo = TRUE, bg = "white", overlap = FALSE, lines = TRUE)
 
 # Mappemonde de localisation en haut à gauche
 mf_inset_on(x = "worldmap", pos = "topleft", cex = 0.12)
@@ -76,5 +78,5 @@ mf_worldmap(pointLocMong, col = "red", water_col = "lightblue", land_col = "ligh
 mf_inset_off()
 
 mf_layout(title = "Démographie du yack par région (aimag) en Mongolie", credits = "Auteur : A. Lecoq, 2024\nSources : National Statistics Office of Mongolia (2024), geoBoundaries / Humanitarian Data Exchange (2021), OpenDataSoft (2019)", scale = TRUE, arrow = FALSE, frame = TRUE)
-mf_arrow(pos = "topright") # flèche du nord à droite, la mappemonde occupe le coin gauche
+mf_arrow(pos = "topright", col = "grey40", cex = 0.7) # flèche du nord fine et grise à droite, la mappemonde occupe le coin gauche
 dev.off()

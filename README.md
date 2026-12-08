@@ -6,7 +6,7 @@ Carte réalisée en R avec `mapsf` pour le cours de cartographie et géovisualis
 
 ## Ce que montre la carte
 
-Le cheptel recensé passe de 615 000 à 1 063 000 yacks entre 2013 et 2023 (+73 %). Il reste concentré dans les aimags de montagne et de steppe du centre et du nord-ouest : Arxangai (314 000 têtes en 2023), Khovsgol (184 000), Bayankhongor (158 000) et Ovorkhangai (141 000). Ovorkhangai et Khovsgol ont plus que doublé.
+Le cheptel recensé passe de 615 000 à 1 063 000 yacks entre 2013 et 2023 (+73 %). Il reste concentré dans les aimags de montagne et de steppe du centre et du nord-ouest : Arxangai (314 000 têtes en 2023), Khovsgol (184 000), Bayankhongor (158 000) et Ovorkhangai (141 000). Sept aimags ont plus que doublé leur cheptel, dont Ovorkhangai (x 2,6) et Khovsgol (x 2,1).
 
 Dans l'est et le sud (Dornod, Dornogovi, Dundgovi, Sukhbaatar, Omnogovi, Hentii, Selenge) et à Ulaanbaatar, on compte de quelques unités à quelques centaines de yacks. Sur des bases aussi faibles, le taux d'évolution ne veut rien dire : Dornod passe de 9 à 252 têtes, soit +2 700 %. Ces 8 aimags sont en gris sur la carte. Seul le Khovd recule (−20 %).
 
@@ -23,7 +23,7 @@ Dans l'est et le sud (Dornod, Dornogovi, Dundgovi, Sukhbaatar, Omnogovi, Hentii,
 
 ## Refaire la carte
 
-Ouvre `yack_mongolie.Rproj` dans RStudio, installe si besoin `install.packages(c("here", "sf", "dplyr", "mapsf"))`, puis lance `carte_yack_mongolie.R`. La carte est écrite dans `figures/carte_yack_mongolie.png`.
+Ouvre `yack_mongolie.Rproj` dans RStudio, installe si besoin `install.packages(c("here", "sf", "dplyr", "mapsf", "ragg"))`, puis lance `carte_yack_mongolie.R`. La carte est écrite dans `figures/carte_yack_mongolie.png`.
 
 ## Contenu du dépôt
 
@@ -38,5 +38,7 @@ figures/                carte produite par le script
 - Effectifs de yacks par aimag, 2013 et 2023 : National Statistics Office of Mongolia (2024).
 - Limites des aimags : geoBoundaries (ADM1), via Humanitarian Data Exchange (2021).
 - Limites des pays : World Administrative Boundaries, OpenDataSoft (2019).
+
+Licences : geoBoundaries sous CC BY 4.0 ; World Administrative Boundaries sous Open Government Licence v3.0 ; effectifs de yacks publiés en accès libre par l'office statistique de Mongolie, avec mention de la source.
 
 Réalisation : Armand Lecoq.
