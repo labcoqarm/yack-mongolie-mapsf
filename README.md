@@ -23,7 +23,7 @@ Dans l'est et le sud (Dornod, Dornogovi, Dundgovi, Sukhbaatar, Omnogovi, Hentii,
 
 ## Refaire la carte
 
-Ouvre `yack_mongolie.Rproj` dans RStudio, installe si besoin `install.packages(c("here", "sf", "dplyr", "mapsf", "ragg"))`, puis lance `carte_yack_mongolie.R`. La carte est écrite dans `figures/carte_yack_mongolie.png`.
+Ouvrir `yack_mongolie.Rproj` dans RStudio, installer si besoin `install.packages(c("here", "sf", "dplyr", "mapsf", "ragg"))`, puis lancer `carte_yack_mongolie.R`. La carte est écrite dans `figures/carte_yack_mongolie.png`.
 
 ## Contenu du dépôt
 
